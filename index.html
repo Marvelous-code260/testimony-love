@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f7">
+  <meta name="description" content="A little love note from Temidayo to Testimony.">
+  <title>For Testimony, with love</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #59363e;
+      --muted: #9c737b;
+      --rose: #c44661;
+      --rose-dark: #a8314d;
+      --blush: #fff1f2;
+      --line: #f2dce0;
+      --serif: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 9% 12%, rgba(251, 216, 223, .65), transparent 34%),
+        radial-gradient(ellipse at 94% 85%, rgba(251, 224, 225, .7), transparent 35%),
+        #fffafa;
+      font-family: var(--sans);
+    }
+
+    button, input, textarea { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .ambient {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-heart {
+      position: absolute;
+      color: rgba(196, 70, 97, .16);
+      animation: drift 9s ease-in-out infinite;
+    }
+
+    .ambient-heart:nth-child(1) { top: 14%; left: 8%; font-size: 24px; }
+    .ambient-heart:nth-child(2) { top: 23%; right: 9%; font-size: 17px; animation-delay: -3s; }
+    .ambient-heart:nth-child(3) { bottom: 17%; left: 13%; font-size: 19px; animation-delay: -6s; }
+    .ambient-heart:nth-child(4) { bottom: 12%; right: 12%; font-size: 25px; animation-delay: -2s; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      padding: 28px 18px;
+    }
+
+    .card {
+      position: relative;
+      width: min(100%, 520px);
+      min-height: 550px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(30px, 7vw, 58px);
+      border: 1px solid rgba(242, 220, 224, .9);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .86);
+      box-shadow: 0 24px 70px rgba(139, 70, 86, .12);
+      text-align: center;
+      animation: arrive .7s ease both;
+      backdrop-filter: blur(12px);
+    }
+
+    .card::before {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(242, 220, 224, .65);
+      border-radius: 22px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--rose);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+
+    h1 { font-size: clamp(2.15rem, 8vw, 3.35rem); }
+    h2 { font-size: clamp(1.9rem, 7vw, 2.7rem); }
+
+    .copy {
+      max-width: 360px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .hero-heart {
+      display: block;
+      margin-bottom: 20px;
+      font-size: 3.3rem;
+      filter: drop-shadow(0 7px 10px rgba(196, 70, 97, .15));
+      animation: heartbeat 2.2s ease-in-out infinite;
+    }
+
+    .actions {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--rose);
+      box-shadow: 0 8px 18px rgba(196, 70, 97, .18);
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); background: var(--rose-dark); box-shadow: 0 11px 22px rgba(196, 70, 97, .24); }
+    .button:focus-visible, .choice:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid #e8a4b1; outline-offset: 3px; }
+    .button.secondary { color: var(--rose-dark); border-color: var(--line); background: #fff8f9; box-shadow: none; }
+    .button.secondary:hover { background: var(--blush); }
+    .button:disabled { opacity: .48; cursor: not-allowed; transform: none; }
+
+    .progress {
+      position: absolute;
+      top: 27px;
+      left: 50%;
+      display: flex;
+      gap: 7px;
+      transform: translateX(-50%);
+    }
+
+    .progress span { width: 6px; height: 6px; border-radius: 50%; background: #f2dce0; }
+    .progress span.active { width: 20px; border-radius: 8px; background: var(--rose); }
+
+    .field-label {
+      display: block;
+      margin: 22px 0 10px;
+      color: var(--ink);
+      font-size: .88rem;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .response-field {
+      width: 100%;
+      min-height: 112px;
+      resize: vertical;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      color: var(--ink);
+      background: #fffafa;
+      line-height: 1.5;
+    }
+
+    .response-field::placeholder { color: #bd9ba2; }
+    .form-block { width: 100%; max-width: 360px; text-align: left; }
+    .form-block .field-label { text-align: left; }
+
+    .date-field {
+      width: 100%;
+      min-height: 50px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--ink);
+      background: #fffafa;
+    }
+
+    .choices {
+      display: grid;
+      width: 100%;
+      max-width: 340px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .choice {
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--ink);
+      background: #fff8f9;
+      cursor: pointer;
+      font-weight: 600;
+      transition: .18s ease;
+    }
+
+    .choice:hover { border-color: #e7a9b5; transform: translateY(-1px); }
+    .choice[aria-pressed="true"] { border-color: var(--rose); color: var(--rose-dark); background: #fdecef; box-shadow: 0 0 0 2px rgba(196, 70, 97, .1); }
+    .choice-hint { margin: 9px 0 0; color: var(--muted); font-size: .78rem; }
+
+    .closing-note {
+      max-width: 360px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      text-wrap: balance;
+    }
+
+    .signature {
+      margin: 26px 0 0;
+      color: var(--rose-dark);
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-style: italic;
+    }
+
+    .falling-hearts {
+      position: fixed;
+      z-index: 3;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .falling-heart {
+      position: absolute;
+      top: -40px;
+      color: var(--rose);
+      animation: fall var(--duration) linear forwards;
+      opacity: .78;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes arrive { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes drift { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-13px) rotate(8deg); } }
+    @keyframes heartbeat { 0%, 100% { transform: scale(1); } 13% { transform: scale(1.08); } 26% { transform: scale(1); } 39% { transform: scale(1.06); } }
+    @keyframes fall { to { transform: translate3d(var(--sway), 110vh, 0) rotate(340deg); opacity: .08; } }
+
+    @media (max-width: 480px) {
+      main { padding: 14px; }
+      .card { min-height: min(680px, calc(100svh - 28px)); padding: 54px 25px 36px; border-radius: 25px; }
+      .card::before { inset: 8px; border-radius: 18px; }
+      .actions { gap: 9px; }
+      .actions .button { flex: 1 1 150px; }
+      .progress { top: 23px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-heart">♡</span>
+    <span class="ambient-heart">♥</span>
+    <span class="ambient-heart">♡</span>
+    <span class="ambient-heart">♥</span>
+  </div>
+  <main>
+    <section class="card" id="card" aria-live="polite" aria-atomic="true"></section>
+  </main>
+  <div class="falling-hearts" id="falling-hearts" aria-hidden="true"></div>
+  <div class="visually-hidden" id="status" role="status"></div>
+
+  <script>
+    (() => {
+      const card = document.querySelector("#card");
+      const heartLayer = document.querySelector("#falling-hearts");
+      const status = document.querySelector("#status");
+      const answers = {
+        love: "",
+        favorite: "",
+        dateAnswer: "",
+        destination: "",
+        date: ""
+      };
+      let step = 0;
+      let heartTimer;
+
+      const progress = (active) => `<div class="progress" aria-label="Step ${active} of 6">${Array.from({ length: 6 }, (_, index) => `<span${index + 1 === active ? ' class="active"' : ""}></span>`).join("")}</div>`;
+      const button = (label, action, secondary = false) => `<button class="button${secondary ? " secondary" : ""}" type="button" data-action="${action}">${label}</button>`;
+
+      function render(content, activeStep) {
+        card.innerHTML = `${progress(activeStep)}${content}`;
+        card.style.animation = "none";
+        requestAnimationFrame(() => { card.style.animation = ""; });
+        const heading = card.querySelector("h1, h2");
+        if (heading) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        }
+      }
+
+      function start() {
+        render(`
+          <span class="hero-heart" aria-hidden="true">💌</span>
+          <p class="eyebrow">A little note, just for you</p>
+          <h1>Hi Testimony 💕<br>I made something for you</h1>
+          <p class="copy">A tiny corner of the internet, filled with all my love.</p>
+          <div class="actions">${button("Open", "open")} </div>
+        `, 1);
+      }
+
+      function loveNote() {
+        render(`
+          <span class="hero-heart" aria-hidden="true">🌷</span>
+          <p class="eyebrow">From my heart</p>
+          <h2>Testimony, I love you so much.</h2>
+          <p class="copy">You make my days brighter, and I'm grateful to have you.</p>
+          <div class="actions">${button("Continue", "continue")}</div>
+        `, 2);
+      }
+
+      function askLove() {
+        render(`
+          <span class="hero-heart" aria-hidden="true">💗</span>
+          <p class="eyebrow">Be honest now…</p>
+          <h2>Do you love me?</h2>
+          <div class="actions">
+            ${button("Yes, I do ❤️", "love-yes")}
+            ${button("Of course 🥰", "love-course", true)}
+          </div>
+        `, 3);
+      }
+
+      function askFavorite() {
+        render(`
+          <span class="hero-heart" aria-hidden="true">✨</span>
+          <p class="eyebrow">My favorite thing is us</p>
+          <h2>What do you love most about us?</h2>
+          <label class="field-label" for="favorite">Tell me in your own words</label>
+          <textarea class="response-field" id="favorite" maxlength="500" placeholder="Anything that makes your heart smile…"></textarea>
+          <div class="actions">${button("Continue", "favorite-next")}</div>
+        `, 4);
+      }
+
+      function askDate() {
+        render(`
+          <span class="hero-heart" aria-hidden="true">🌹</span>
+          <p class="eyebrow">One more little question</p>
+          <h2>Will you go on a date with me?</h2>
+          <div class="actions">
+            ${button("Yes! 💖", "date-yes")}
+            ${button("Let's talk about it", "date-talk", true)}
+          </div>
+        `, 5);
+      }
+
+      function schedule() {
+        const today = new Date();
+        const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        render(`
+          <span class="hero-heart" aria-hidden="true">🥰</span>
+          <p class="eyebrow">It's a date!</p>
+          <h2>Where would you like to go?</h2>
+          <div class="choices" role="group" aria-label="Choose a date destination">
+            ${["Dinner", "Movies", "Ice cream", "Surprise me"].map((place) => `<button class="choice" type="button" data-place="${place}" aria-pressed="${answers.destination === place}">${place}</button>`).join("")}
+          </div>
+          <div class="form-block">
+            <label class="field-label" for="date">When are you free?</label>
+            <input class="date-field" id="date" type="date" min="${localToday}" value="${answers.date}" aria-label="Choose a date you're free">
+          </div>
+          <p class="choice-hint">Pick a place and a day that works for you.</p>
+          <div class="actions">${button("Send my answer", "schedule-next")}</div>
+        `, 6);
+      }
+
+      function close() {
+        const saidYes = answers.dateAnswer === "Yes! 💖";
+        const note = saidYes
+          ? `You just made me the happiest. ${answers.destination ? `I can't wait for ${answers.destination.toLowerCase()} with you` : "I can't wait to plan something lovely with you"}${answers.date ? ` on ${new Date(`${answers.date}T12:00:00`).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}` : ""}.`
+          : "No pressure, my love. I'd still choose you in every little moment, and we can talk about a date whenever you're ready.";
+        render(`
+          <span class="hero-heart" aria-hidden="true">${saidYes ? "💞" : "💗"}</span>
+          <p class="eyebrow">${saidYes ? "The beginning of a lovely plan" : "Always and anyway"}</p>
+          <h2>${saidYes ? "You just made my heart so happy." : "Thank you for sharing your heart with me."}</h2>
+          <p class="closing-note">${note}</p>
+          <p class="signature">With all my love, Temidayo</p>
+          <div class="actions"><a class="button" href="${whatsAppUrl()}" target="_blank" rel="noopener noreferrer">Send to Temidayo 💌</a></div>
+        `, 6);
+        if (saidYes) startFallingHearts();
+        else stopFallingHearts();
+      }
+
+      function startFallingHearts() {
+        stopFallingHearts();
+        const addHeart = () => {
+          const heart = document.createElement("span");
+          heart.className = "falling-heart";
+          heart.textContent = Math.random() > .5 ? "♥" : "♡";
+          heart.style.left = `${Math.random() * 100}vw`;
+          heart.style.fontSize = `${14 + Math.random() * 16}px`;
+          heart.style.setProperty("--duration", `${5 + Math.random() * 4}s`);
+          heart.style.setProperty("--sway", `${Math.round(Math.random() * 80 - 40)}px`);
+          heartLayer.append(heart);
+          heart.addEventListener("animationend", () => heart.remove(), { once: true });
+        };
+        for (let index = 0; index < 12; index += 1) setTimeout(addHeart, index * 190);
+        heartTimer = setInterval(addHeart, 520);
+      }
+
+      function stopFallingHearts() {
+        clearInterval(heartTimer);
+        heartLayer.replaceChildren();
+      }
+
+      function whatsAppUrl() {
+        const lines = [
+          "Hi Temidayo! Here are my answers 💕",
+          `Do I love you? ${answers.love || "—"}`,
+          `What I love most about us: ${answers.favorite.trim() || "—"}`,
+          `Date answer: ${answers.dateAnswer || "—"}`,
+          ...(answers.dateAnswer === "Yes! 💖" ? [
+            `I'd like to go to: ${answers.destination || "—"}`,
+            `I'm free on: ${answers.date || "—"}`
+          ] : [])
+        ];
+        return `https://wa.me/2349131571422?text=${encodeURIComponent(lines.join("\n"))}`;
+      }
+
+      card.addEventListener("click", (event) => {
+        const target = event.target.closest("button");
+        if (!target || target.disabled) return;
+        const action = target.dataset.action;
+
+        if (target.dataset.place) {
+          answers.destination = target.dataset.place;
+          card.querySelectorAll("[data-place]").forEach((choice) => choice.setAttribute("aria-pressed", String(choice === target)));
+          return;
+        }
+
+        if (action === "open") { step = 2; loveNote(); }
+        else if (action === "continue" && step === 2) { step = 3; askLove(); }
+        else if (action === "love-yes" || action === "love-course") {
+          answers.love = action === "love-yes" ? "Yes, I do ❤️" : "Of course 🥰";
+          step = 4;
+          askFavorite();
+        } else if (action === "favorite-next") {
+          answers.favorite = card.querySelector("#favorite").value;
+          step = 5;
+          askDate();
+        } else if (action === "date-yes") {
+          answers.dateAnswer = "Yes! 💖";
+          step = 6;
+          schedule();
+        } else if (action === "date-talk") {
+          answers.dateAnswer = "Let's talk about it";
+          close();
+        } else if (action === "schedule-next") {
+          if (!answers.destination) {
+            status.textContent = "Please choose where you'd like to go.";
+            card.querySelector("[data-place]").focus();
+            return;
+          }
+          const dateInput = card.querySelector("#date");
+          if (!dateInput.value) {
+            status.textContent = "Please choose a day you're free.";
+            dateInput.focus();
+            return;
+          }
+          answers.date = dateInput.value;
+          close();
+        }
+      });
+
+      start();
+    })();
+  </script>
+</body>
+</html>
